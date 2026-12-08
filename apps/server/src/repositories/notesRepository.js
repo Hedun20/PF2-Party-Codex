@@ -39,7 +39,7 @@ function normalizeOptionalObjectId(value) {
   return objectIdFrom(value) || value;
 }
 
-export function serializeNote(note) {
+function serializeNote(note) {
   if (!note) return null;
   return {
     id: idString(note._id),
@@ -78,7 +78,7 @@ export async function ensureNotesIndexes() {
   ];
 }
 
-export function normalizeNoteInput(input = {}, existing = {}) {
+function normalizeNoteInput(input = {}, existing = {}) {
   const title = normalizeString(input.title ?? existing.title ?? "Новая заметка", 240).trim() || "Новая заметка";
   return {
     title,
