@@ -63,7 +63,7 @@ function idString(value) {
   return String(value?._id || value || "");
 }
 
-export function publicProfile(profile, user = null) {
+function publicProfile(profile, user = null) {
   return {
     id: idString(profile?._id),
     userId: idString(profile?.userId || user?._id || user?.id),
@@ -76,7 +76,7 @@ export function publicProfile(profile, user = null) {
   };
 }
 
-export async function ensureProfileIndexes() {
+async function ensureProfileIndexes() {
   if (!mongoStatus().connected) return [];
   await profiles().createIndex({ userId: 1 }, { unique: true });
   return ["profiles.userId"];
